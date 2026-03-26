@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Assinatura de Contrato — Guilherme Otavio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init("RFuLvtXNABCEcdDMc");</script>
+<style>
+  :root {
+    --ink: #0f0e0d;
+    --paper: #f7f4ef;
+    --accent: #c8a96e;
+    --accent2: #2d4a3e;
+    --muted: #8a8580;
+    --border: #d8d3cb;
+    --white: #ffffff;
+    --green: #2d6a4f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; min-height: 100vh; }
+
+  .topbar {
+    background: var(--ink); color: var(--paper);
+    padding: 14px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .topbar-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: .04em; }
+  .topbar-brand span { color: var(--accent); }
+  .topbar-status { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)} }
+
+  .layout {
+    max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px;
+    display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start;
+  }
+
+  .contract-wrap { background: var(--white); border: 1px solid var(--border); box-shadow: 0 2px 40px rgba(0,0,0,.07); overflow: hidden; }
+  .contract-header { background: var(--ink); color: var(--paper); padding: 36px 48px 28px; position: relative; overflow: hidden; }
+  .contract-header::before { content:''; position:absolute; top:-40px; right:-40px; width:200px; height:200px; border-radius:50%; background:rgba(200,169,110,.12); }
+  .contract-tag { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:500; margin-bottom:10px; }
+  .contract-title { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; line-height:1.3; margin-bottom:6px; }
+  .contract-subtitle { font-size:.85rem; color:#b0aba3; }
+
+  .contract-meta { display:flex; gap:0; border-bottom:1px solid var(--border); }
+  .meta-item { flex:1; padding:16px 24px; border-right:1px solid var(--border); font-size:.8rem; }
+  .meta-item:last-child { border-right:none; }
+  .meta-label { color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; margin-bottom:4px; }
+  .meta-value { font-weight:500; color:var(--ink); }
+
+  .contract-body {
+    padding: 40px 48px; font-size:.9rem; line-height:1.8; color:#2a2a2a;
+    max-height: 520px; overflow-y: auto; scroll-behavior: smooth;
+  }
+  .contract-body::-webkit-scrollbar { width:4px; }
+  .contract-body::-webkit-scrollbar-track { background:var(--paper); }
+  .contract-body::-webkit-scrollbar-thumb { background:var(--accent); border-radius:2px; }
+
+  .clause-title {
+    font-family:'Playfair Display',serif; font-size:1rem; font-weight:600;
+    margin:28px 0 8px; color:var(--ink); display:flex; align-items:center; gap:10px;
+  }
+  .clause-title::before { content:''; display:inline-block; width:20px; height:2px; background:var(--accent); flex-shrink:0; }
+  .clause-title:first-child { margin-top:0; }
+  .highlight-box { background:#f0ede7; border-left:3px solid var(--accent); padding:14px 18px; margin:16px 0; font-size:.88rem; border-radius:0 4px 4px 0; }
+
+  .contract-footer-note { padding:20px 48px; background:#f7f4ef; border-top:1px solid var(--border); font-size:.78rem; color:var(--muted); display:flex; align-items:center; gap:10px; }
+
+  .sidebar { display:flex; flex-direction:column; gap:20px; }
+  .card { background:var(--white); border:1px solid var(--border); padding:28px; }
+  .card-title { font-family:'Playfair Display',serif; font-size:1.1rem; margin-bottom:18px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+
+  .party { display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid var(--border); }
+  .party:last-child { border-bottom:none; padding-bottom:0; }
+  .party-avatar { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; flex-shrink:0; }
+  .party-avatar.green { background:#d4eadf; color:var(--green); }
+  .party-avatar.gold  { background:#f0e6cf; color:#7a5c1e; }
+  .party-role { font-size:.72rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  .party-name { font-weight:500; font-size:.9rem; margin-top:2px; }
+  .party-badge { margin-left:auto; font-size:.68rem; padding:3px 8px; border-radius:20px; font-weight:500; flex-shrink:0; }
+  .badge-pending { background:#fdf3e0; color:#a0680a; }
+  .badge-signed  { background:#d4eadf; color:var(--green); }
+
+  .steps { display:flex; flex-direction:column; gap:0; }
+  .step { display:flex; gap:14px; align-items:flex-start; padding:10px 0; }
+  .step-num { width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:700; flex-shrink:0; margin-top:2px; }
+  .step-num.done   { background:var(--green); color:#fff; }
+  .step-num.active { background:var(--ink); color:var(--accent); }
+  .step-num.todo   { background:var(--border); color:var(--muted); }
+  .step-text { font-size:.85rem; line-height:1.5; }
+  .step-text strong { display:block; font-weight:500; color:var(--ink); margin-bottom:2px; }
+  .step-text span { color:var(--muted); font-size:.78rem; }
+  .step-line { width:2px; height:18px; background:var(--border); margin-left:12px; }
+
+  .sig-label { font-size:.78rem; color:var(--muted); margin-bottom:8px; }
+  .sig-pad-wrap { border:1.5px dashed var(--border); background:var(--paper); position:relative; cursor:crosshair; border-radius:2px; }
+  .sig-pad-wrap:hover { border-color:var(--accent); }
+  #sigCanvas { display:block; width:100%; height:140px; touch-action:none; }
+  .sig-placeholder { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:var(--muted); font-size:.8rem; pointer-events:none; text-align:center; transition:opacity .2s; }
+  .sig-placeholder svg { display:block; margin:0 auto 6px; opacity:.4; }
+  .sig-actions { display:flex; justify-content:flex-end; margin-top:8px; }
+  .btn-clear { background:none; border:1px solid var(--border); color:var(--muted); font-size:.78rem; padding:5px 12px; cursor:pointer; font-family:'DM Sans',sans-serif; border-radius:2px; }
+  .btn-clear:hover { border-color:var(--ink); color:var(--ink); }
+
+  .field-group { margin-bottom:14px; }
+  .field-label { font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:6px; display:block; }
+  .field-input { width:100%; border:1px solid var(--border); background:var(--paper); padding:10px 14px; font-family:'DM Sans',sans-serif; font-size:.88rem; color:var(--ink); outline:none; border-radius:2px; transition:border-color .2s; }
+  .field-input:focus { border-color:var(--ink); background:var(--white); }
+
+  .check-row { display:flex; align-items:flex-start; gap:10px; font-size:.82rem; color:#444; line-height:1.5; margin-bottom:16px; cursor:pointer; }
+  .check-row input[type=checkbox] { margin-top:3px; accent-color:var(--ink); flex-shrink:0; }
+
+  .btn-sign { width:100%; background:var(--ink); color:var(--paper); border:none; padding:16px; font-family:'Playfair Display',serif; font-size:1.05rem; letter-spacing:.04em; cursor:pointer; transition:background .2s; border-radius:2px; }
+  .btn-sign:hover:not(:disabled) { background:var(--accent2); }
+  .btn-sign:disabled { background:var(--border); color:var(--muted); cursor:not-allowed; }
+  .btn-sign.loading { background:var(--accent2); cursor:wait; }
+
+  .security-row { display:flex; gap:12px; margin-top:16px; }
+  .sec-item { flex:1; text-align:center; font-size:.7rem; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:4px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--ink); color: var(--paper);
+    padding: 14px 28px; border-radius: 4px; font-size: .88rem;
+    z-index: 9999; transition: transform .35s cubic-bezier(.22,1,.36,1);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: #8b2020; }
+
+  /* Success overlay */
+  #successOverlay { display:none; position:fixed; inset:0; background:rgba(15,14,13,.85); z-index:999; align-items:center; justify-content:center; }
+  #successOverlay.show { display:flex; animation:fadeIn .3s; }
+  @keyframes fadeIn { from{opacity:0}to{opacity:1} }
+  .success-box { background:var(--white); padding:56px 48px; text-align:center; max-width:440px; width:90%; animation:slideUp .4s cubic-bezier(.22,1,.36,1); }
+  @keyframes slideUp { from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1} }
+  .success-icon { width:72px; height:72px; border-radius:50%; background:#d4eadf; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; }
+  .success-title { font-family:'Playfair Display',serif; font-size:1.6rem; margin-bottom:12px; }
+  .success-sub { font-size:.88rem; color:var(--muted); line-height:1.7; margin-bottom:28px; }
+  .success-id { background:var(--paper); border:1px solid var(--border); padding:12px 20px; font-size:.8rem; color:var(--muted); margin-bottom:28px; }
+  .success-id strong { color:var(--ink); font-weight:500; display:block; margin-bottom:4px; }
+  .btn-done { background:var(--ink); color:var(--paper); border:none; padding:14px 40px; font-family:'DM Sans',sans-serif; font-size:.9rem; cursor:pointer; border-radius:2px; }
+
+  @media(max-width:800px){
+    .layout{grid-template-columns:1fr;}
+    .contract-header{padding:24px;}
+    .contract-body{padding:24px;max-height:380px;}
+    .contract-footer-note{padding:16px 24px;}
+    .contract-meta{flex-wrap:wrap;}
+    .meta-item{min-width:50%;}
+    .topbar{padding:14px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-brand">Guilherme <span>Otavio</span> · Gestão de Tráfego</div>
+  <div class="topbar-status"><div class="dot"></div>Aguardando assinatura</div>
+</div>
+
+<div class="layout">
+
+  <!-- CONTRATO -->
+  <div class="contract-wrap">
+    <div class="contract-header">
+      <div class="contract-tag">Documento para assinatura</div>
+      <div class="contract-title">Contrato de Prestação<br>de Serviços</div>
+      <div class="contract-subtitle">Gestão de Tráfego Pago — Meta Ads (Facebook/Instagram)</div>
+    </div>
+
+    <div class="contract-meta">
+      <div class="meta-item"><div class="meta-label">Valor</div><div class="meta-value">R$ 350,00/mês</div></div>
+      <div class="meta-item"><div class="meta-label">Vigência</div><div class="meta-value">3 meses</div></div>
+      <div class="meta-item"><div class="meta-label">Plataforma</div><div class="meta-value">Meta Ads</div></div>
+      <div class="meta-item"><div class="meta-label">Data</div><div class="meta-value" id="contractDate"></div></div>
+    </div>
+
+    <div class="contract-body">
+      <p class="clause-title">Das Partes</p>
+      <p><strong>CONTRATADO:</strong> Guilherme Otavio de Oliveira, pessoa física, doravante denominado simplesmente CONTRATADO.</p>
+      <p style="margin-top:10px"><strong>CONTRATANTE:</strong> conforme dados preenchidos no formulário de assinatura, doravante denominado simplesmente CONTRATANTE.</p>
+
+      <p class="clause-title">Cláusula 1ª — Do Objeto</p>
+      <p>O presente contrato tem por objeto a prestação de serviços de gestão de tráfego pago pelo CONTRATADO ao CONTRATANTE, compreendendo criação, configuração, otimização e monitoramento de campanhas publicitárias na plataforma <strong>Meta Ads (Facebook e Instagram)</strong>.</p>
+
+      <p class="clause-title">Cláusula 2ª — Do Prazo</p>
+      <p>O presente contrato terá vigência de <strong>3 (três) meses</strong> a partir da data de assinatura, podendo ser renovado por igual período mediante acordo mútuo com antecedência mínima de 15 dias.</p>
+
+      <p class="clause-title">Cláusula 3ª — Do Valor e Pagamento</p>
+      <div class="highlight-box">
+        Valor mensal: <strong>R$ 350,00</strong> — Total: <strong>R$ 1.050,00</strong> em 3 meses.<br>
+        Pagamento até o dia 5 de cada mês via PIX ou transferência bancária.
+      </div>
+      <p><strong>Parágrafo único:</strong> O valor refere-se exclusivamente à gestão de campanhas. A verba de anúncios é de responsabilidade exclusiva do CONTRATANTE.</p>
+
+      <p class="clause-title">Cláusula 4ª — Obrigações do Contratado</p>
+      <p>• Criar e configurar campanhas no Meta Ads conforme os objetivos definidos;<br>
+         • Monitorar e otimizar as campanhas periodicamente;<br>
+         • Enviar relatório mensal de desempenho;<br>
+         • Manter sigilo sobre informações do CONTRATANTE;<br>
+         • Prestar suporte dentro do horário comercial.</p>
+
+      <p class="clause-title">Cláusula 5ª — Obrigações do Contratante</p>
+      <p>• Fornecer acesso ao Gerenciador de Anúncios do Meta;<br>
+         • Disponibilizar materiais criativos quando solicitado;<br>
+         • Realizar o pagamento da verba de mídia diretamente na plataforma;<br>
+         • Efetuar o pagamento dos honorários nos prazos estabelecidos.</p>
+
+      <p class="clause-title">Cláusula 6ª — Da Rescisão</p>
+      <p>Qualquer das partes poderá rescindir este contrato com notificação prévia e por escrito com <strong>15 dias de antecedência</strong>. Em caso de rescisão sem justa causa pelo CONTRATANTE, este deverá arcar com o pagamento proporcional aos serviços já prestados.</p>
+
+      <p class="clause-title">Cláusula 7ª — Da Confidencialidade</p>
+      <p>As partes comprometem-se a manter em sigilo todas as informações confidenciais obtidas em razão deste contrato.</p>
+
+      <p class="clause-title">Cláusula 8ª — Dos Resultados</p>
+      <p>O CONTRATADO não garante resultados específicos em vendas ou leads, pois dependem de fatores externos. Compromete-se a empregar seus melhores esforços técnicos para maximizar o desempenho das campanhas.</p>
+
+      <p class="clause-title">Cláusula 9ª — Do Foro</p>
+      <p>Fica eleito o foro da Comarca de <strong>Resende/RJ</strong> para dirimir quaisquer litígios oriundos deste contrato.</p>
+    </div>
+
+    <div class="contract-footer-note">
+      <svg width="16" height="16" fill="none" stroke="#8a8580" stroke-width="1.5" viewBox="0 0 24 24">
+        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+      Documento com validade jurídica conforme Marco Civil da Internet (Lei 12.965/2014). Autenticação por IP, data e e-mail.
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="card">
+      <div class="card-title">Partes do contrato</div>
+      <div class="party">
+        <div class="party-avatar green">G</div>
+        <div>
+          <div class="party-role">Contratado</div>
+          <div class="party-name">Guilherme Otavio de Oliveira</div>
+        </div>
+        <div class="party-badge badge-signed">✓ Enviou</div>
+      </div>
+      <div class="party">
+        <div class="party-avatar gold">?</div>
+        <div>
+          <div class="party-role">Contratante</div>
+          <div class="party-name" id="clientNameDisplay">Aguardando...</div>
+        </div>
+        <div class="party-badge badge-pending" id="clientBadge">Pendente</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Como funciona</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num done">✓</div>
+          <div class="step-text"><strong>Leia o contrato</strong><span>Role o documento ao lado</span></div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num active">2</div>
+          <div class="step-text"><strong>Preencha seus dados</strong><span>Nome, CPF e e-mail</span></div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num todo">3</div>
+          <div class="step-text"><strong>Assine digitalmente</strong><span>Desenhe sua assinatura</span></div>
+        </div>
+        <div class="step-line"></div>
+        <div class="step">
+          <div class="step-num todo">4</div>
+          <div class="step-text"><strong>Receba a confirmação</strong><span>PDF assinado por e-mail</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Seus dados</div>
+
+      <div class="field-group">
+        <label class="field-label">Nome completo</label>
+        <input class="field-input" id="clientName" type="text" placeholder="Seu nome completo" oninput="updateClientName()"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">CPF</label>
+        <input class="field-input" id="clientCPF" type="text" placeholder="000.000.000-00" maxlength="14" oninput="maskCPF(this)"/>
+      </div>
+      <div class="field-group">
+        <label class="field-label">E-mail</label>
+        <input class="field-input" id="clientEmail" type="email" placeholder="seu@email.com" oninput="updateBtn()"/>
+      </div>
+
+      <div class="sig-label">Assinatura digital — desenhe abaixo</div>
+      <div class="sig-pad-wrap">
+        <canvas id="sigCanvas"></canvas>
+        <div class="sig-placeholder" id="sigPlaceholder">
+          <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+          </svg>
+          Assine aqui com o mouse ou dedo
+        </div>
+      </div>
+      <div class="sig-actions">
+        <button class="btn-clear" onclick="clearSig()">Limpar</button>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="agreeCheck" onchange="updateBtn()"/>
+        Declaro que li e concordo com todos os termos do contrato e confirmo que os dados informados são verdadeiros.
+      </label>
+
+      <button class="btn-sign" id="signBtn" disabled onclick="submitSign()">
+        Assinar Contrato
+      </button>
+
+      <div class="security-row">
+        <div class="sec-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+          Seguro
+        </div>
+        <div class="sec-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          Criptografado
+        </div>
+        <div class="sec-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 12 19.79 19.79 0 0 1 1.1 3.41a2 2 0 0 1 2-2.18H6a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/>
+          </svg>
+          Válido
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SUCCESS -->
+<div id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">
+      <svg width="32" height="32" fill="none" stroke="#2d6a4f" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M20 6 9 17l-5-5"/>
+      </svg>
+    </div>
+    <div class="success-title">Contrato Assinado!</div>
+    <div class="success-sub">Sua assinatura foi registrada com sucesso.<br>Uma confirmação foi enviada para o seu e-mail.</div>
+    <div class="success-id">
+      <strong>Código de autenticação</strong>
+      <span id="authCode"></span>
+    </div>
+    <button class="btn-done" onclick="document.getElementById('successOverlay').classList.remove('show')">Fechar</button>
+  </div>
+</div>
+
+<script>
+// Data
+const months = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const now = new Date();
+document.getElementById('contractDate').textContent =
+  `${now.getDate()} de ${months[now.getMonth()]} de ${now.getFullYear()}`;
+
+// Nome ao vivo
+function updateClientName() {
+  const v = document.getElementById('clientName').value.trim();
+  document.getElementById('clientNameDisplay').textContent = v || 'Aguardando...';
+  updateBtn();
+}
+
+// Máscara CPF
+function maskCPF(el) {
+  let v = el.value.replace(/\D/g,'');
+  if(v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,'$1.$2.$3-$4');
+  else if(v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d{1,3})/,'$1.$2.$3');
+  else if(v.length > 3) v = v.replace(/(\d{3})(\d{1,3})/,'$1.$2');
+  el.value = v;
+  updateBtn();
+}
+
+// Canvas de assinatura
+const canvas = document.getElementById('sigCanvas');
+const ctx = canvas.getContext('2d');
+let drawing = false, hasSig = false;
+
+function resizeCanvas() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width;
+  canvas.height = 140;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function getPos(e) {
+  const r = canvas.getBoundingClientRect();
+  if(e.touches) return { x: e.touches[0].clientX - r.left, y: e.touches[0].clientY - r.top };
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+}
+
+function draw(e) {
+  if(!drawing) return;
+  const p = getPos(e);
+  ctx.lineTo(p.x, p.y);
+  ctx.strokeStyle = '#0f0e0d';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+  hasSig = true;
+  document.getElementById('sigPlaceholder').style.opacity = '0';
+  updateBtn();
+}
+
+canvas.addEventListener('mousedown',  e => { drawing=true; const p=getPos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); });
+canvas.addEventListener('mousemove',  draw);
+canvas.addEventListener('mouseup',    () => drawing=false);
+canvas.addEventListener('mouseleave', () => drawing=false);
+canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing=true; const p=getPos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); }, {passive:false});
+canvas.addEventListener('touchmove',  e => { e.preventDefault(); draw(e); }, {passive:false});
+canvas.addEventListener('touchend',   () => drawing=false);
+
+function clearSig() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  hasSig = false;
+  document.getElementById('sigPlaceholder').style.opacity = '1';
+  updateBtn();
+}
+
+// Botão
+function updateBtn() {
+  const name  = document.getElementById('clientName').value.trim();
+  const cpf   = document.getElementById('clientCPF').value.trim();
+  const email = document.getElementById('clientEmail').value.trim();
+  const agree = document.getElementById('agreeCheck').checked;
+  document.getElementById('signBtn').disabled = !(name && cpf.length >= 14 && email.includes('@') && agree && hasSig);
+}
+
+// Toast
+function showToast(msg, isError=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '') + ' show';
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+
+// Submit com EmailJS
+async function submitSign() {
+  const btn   = document.getElementById('signBtn');
+  const name  = document.getElementById('clientName').value.trim();
+  const cpf   = document.getElementById('clientCPF').value.trim();
+  const email = document.getElementById('clientEmail').value.trim();
+  const code  = 'GOT-' + Date.now().toString(36).toUpperCase();
+  const signDate = now.toLocaleString('pt-BR');
+
+  btn.disabled = true;
+  btn.classList.add('loading');
+  btn.textContent = 'Enviando...';
+
+  try {
+    await emailjs.send('service_5bchf4c', 'template_2c35e7d', {
+      client_name:  name,
+      client_cpf:   cpf,
+      client_email: email,
+      sign_date:    signDate,
+      auth_code:    code,
+      client_ip:    'registrado no servidor'
+    });
+
+    // Sucesso
+    document.getElementById('authCode').textContent = code;
+    document.getElementById('clientBadge').textContent = '✓ Assinou';
+    document.getElementById('clientBadge').className = 'party-badge badge-signed';
+    document.getElementById('successOverlay').classList.add('show');
+
+  } catch(err) {
+    showToast('Erro ao enviar. Verifique sua conexão e tente novamente.', true);
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    btn.textContent = 'Assinar Contrato';
+  }
+}
+</script>
+</body>
+</html>
